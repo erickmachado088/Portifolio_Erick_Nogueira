@@ -8,19 +8,21 @@ import Secao from './components/Secao/Secao.jsx'
 import Perfil from './components/Perfil/Perfil.jsx'
 import Card from './components/Card/Card.jsx'
 import Badge from './components/Badge/Badge.jsx'
-import CardProjeto from './components/CardProjeto/CardProjeto.jsx'
-
+import ListaProjetos from './components/ListaProjetos/ListaProjetos.jsx'
+import Icone from './components/Icone/Icone.jsx'
+import Formacao from './components/Formacao/Formacao.jsx'
 
 function App() {
   return (
     <>
+    <Header usuario={perfil.usuario}/>
     <main>
       <Hero
       nome={perfil.nome}
       cargo={perfil.cargo}
       resumo={perfil.resumo}
       cidade={perfil.cidade}/>
-        <Secao>
+        <Secao id="sobre">
           <p className="etiqueta-secao">01 / sobre</p>
           <h2 className="secao__titulo">Quem sou eu</h2>
           <div className="sobre">
@@ -44,18 +46,33 @@ function App() {
             </Card>
           </div>
         </Secao>
-         <Secao>
-          <p className="etiqueta-secao">02 / projetos</p>
+
+        <Secao id="formacao" alternada>
+          <p className="etiqueta-secao">02 / formação</p>
+          <h2 className="secao__titulo">Onde estudei</h2>
+          <Formacao itens={perfil.formacao} />
+        </Secao>
+
+         <Secao id="projetos">
+          <p className="etiqueta-secao">03 / projetos</p>
           <h2 className="secao__titulo">Projetos</h2>
-          <div className="grade-cartoes">
-            {projetos.map((projeto) => (
-              <CardProjeto
-                key={projeto.id}
-                titulo={projeto.titulo}
-                descricao={projeto.descricao}
-                tecnologias={projeto.tecnologias}
-              />
-            ))}
+          <ListaProjetos projetos={projetos} />
+        </Secao>
+         
+        <Secao id="contato">
+          <div className="chamada">
+            <div className="chamada__texto">
+              <h2>
+                Vamos <span>conversar?</span>
+              </h2>
+              <p>Estou em busca do primeiro estágio. Me mande uma mensagem!</p>
+            </div>
+            <a
+              className="botao botao--primario"
+              href={`mailto:${perfil.email}`}
+            >
+              mandar e-mail <Icone nome="seta" tamanho={18} />
+            </a>
           </div>
         </Secao> 
     </main>
