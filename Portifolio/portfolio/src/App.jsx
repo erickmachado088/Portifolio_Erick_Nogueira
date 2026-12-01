@@ -11,8 +11,13 @@ import Badge from './components/Badge/Badge.jsx'
 import ListaProjetos from './components/ListaProjetos/ListaProjetos.jsx'
 import Icone from './components/Icone/Icone.jsx'
 import Formacao from './components/Formacao/Formacao.jsx'
+import { useEffect } from "react";
 
 function App() {
+  useEffect(() => {
+    document.title = 'Erick Nogueira - Portifólio'
+  }, [])
+
   return (
     <>
     <Header usuario={perfil.usuario}/>
