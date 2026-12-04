@@ -3,6 +3,27 @@ import Hero from './components/Hero/Hero';
 import { perfil } from './data/perfil'
 import { projetos } from './data/projetos'
 import { tecnologias } from './data/tecnologias'
+import imgContato from './assets/images/contato.png'
+
+import { FaCss3Alt } from 'react-icons/fa'
+import {
+  SiHtml5,
+  SiPython,
+  SiBootstrap,
+  SiJavascript,
+  SiReact,
+  SiGit,
+} from 'react-icons/si'
+
+const skillIcons = {
+  HTML: SiHtml5,
+  CSS: FaCss3Alt,
+  Python: SiPython,
+  Bootstrap: SiBootstrap,
+  JavaScript: SiJavascript,
+  React: SiReact,
+  Git: SiGit,
+}
 
 
 const navigation = [
@@ -77,14 +98,12 @@ function App() {
       </header>
 
       <main>
-        <section className="hero section-wrap" id="inicio">
-          <Hero
-              nome={perfil.nome}
-              cargo={perfil.cargo}
-              resumo="Construindo minha jornada na tecnologia, explorando desenvolvimento de software, lógica de programação e criação de soluções digitais."
-              cidade={perfil.cidade}
-          />
-        </section>
+              <Hero
+                nome={perfil.nome}
+                cargo={perfil.cargo}
+                resumo="Construindo minha jornada na tecnologia, explorando desenvolvimento de software, lógica de programação e criação de soluções digitais."
+                cidade={perfil.cidade}
+        />
 
         <section className="about section-wrap section-block" id="sobre">
           <SectionHeading number="01" eyebrow="UM POUCO SOBRE MIM" title="Aprendizado em movimento." />
@@ -92,6 +111,7 @@ function App() {
             <div className="about__statement">
               <span className="quote-mark">“</span>
               <p>Tenho interesse em tecnologia e gosto de transformar conhecimento em projetos práticos.</p>
+              <span className="quote-mark quote-mark--close">”</span>
             </div>
             <div className="about__body">
               <p>
@@ -113,15 +133,27 @@ function App() {
 
         <section className="skills section-block" id="habilidades">
           <div className="section-wrap">
-            <SectionHeading number="02" eyebrow="FERRAMENTAS E CONHECIMENTOS" title="Tecnologias que estudo." description="Uma seleção das tecnologias presentes na minha jornada de aprendizado." />
+            <SectionHeading
+              number="02"
+              eyebrow="FERRAMENTAS E CONHECIMENTOS"
+              title="Tecnologias que estudo."
+              description="Uma seleção das tecnologias presentes na minha jornada de aprendizado."
+            />
             <div className="skills__grid">
-              {perfil.habilidades.map((skill, index) => (
-                <div className="skill-card" key={skill}>
-                  <span className="skill-card__index">0{index + 1}</span>
-                  <span className="skill-card__name">{skill}</span>
-                  <span className="skill-card__symbol">✳</span>
-                </div>
-              ))}
+              {perfil.habilidades.map((skill, index) => {
+                const SkillIcon = skillIcons[skill]
+                return (
+                  <div className="skill-card" key={skill}>
+                    <span className="skill-card__index">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="skill-card__name">{skill}</span>
+                    <span className="skill-card__symbol" aria-hidden="true">
+                      {SkillIcon ? <SkillIcon /> : '✳'}
+                    </span>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </section>
@@ -162,11 +194,21 @@ function App() {
             <div className="project-grid">
               {filteredProjects.map((project, index) => (
                 <article className="project-card" key={project.id}>
-                  <div className={`project-card__visual project-card__visual--${(index % 3) + 1}`}>
-                    <span className="project-card__number">PROJECT / {String(project.id).padStart(2, '0')}</span>
-                    <div className="project-card__graphic"><span>{String(project.id).padStart(2, '0')}</span></div>
-                    <span className="project-card__type">{project.tecnologias.slice(0, 2).join(' / ')}</span>
-                  </div>
+                <div className={`project-card__visual project-card__visual--${(index % 3) + 1}`}>
+                  {project.imagem ? (
+                    <img
+                      src={project.imagem}
+                      alt={`Prévia do projeto ${project.titulo}`}
+                      className="project-card__img"
+                    />
+                  ) : (
+                    <div className="project-card__graphic">
+                      <span>{String(project.id).padStart(2, '0')}</span>
+                    </div>
+                  )}
+                  <span className="project-card__number">PROJECT / {String(project.id).padStart(2, '0')}</span>
+                  <span className="project-card__type">{project.tecnologias.slice(0, 2).join(' / ')}</span>
+                </div>
                   <div className="project-card__content">
                     <div className="project-card__heading"><h3>{project.titulo}</h3><span>0{project.id}</span></div>
                     <p>{project.descricao}</p>
@@ -186,7 +228,13 @@ function App() {
 
         <section className="contact section-wrap section-block" id="contato">
           <div className="contact__panel">
-            <div className="contact__orb" />
+            <div className="contact__orb">
+                <img
+                  src={imgContato}
+                  alt="Ilustração de contato"
+                  className="contact__orb-img"
+                />
+              </div>
             <div className="contact__content">
               <span className="eyebrow">05 / CONTATO</span>
               <h2>Vamos criar<br /><span>algo juntos?</span></h2>
