@@ -1,0 +1,264 @@
+/* ========================================
+   HERO — DIREÇÃO C (P3R SOFISTICADO)
+======================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0 64px;
+}
+
+.hero__linha {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ========================================
+   LADO ESQUERDO — TEXTO E AÇÕES
+======================================== */
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__titulo {
+  font-size: clamp(2.75rem, 5.2vw, 4.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin: 22px 0 0;
+}
+
+.hero__titulo span {
+  color: var(--blue-bright);
+}
+
+.hero__role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 0;
+  color: #c7d4e3;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.hero__description {
+  max-width: 490px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 16px 0 28px;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__actions .button {
+  gap: 8px;
+}
+
+.hero__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #7890ab;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  margin: 34px 0 0;
+}
+
+/* ========================================
+   LADO DIREITO — FOTOGRAFIA E HUD
+======================================== */
+
+.hero__visual {
+  position: relative;
+  width: 100%;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__foto-container {
+  position: relative;
+  width: 370px;
+  height: 370px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__foto-moldura {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  height: 280px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(120, 195, 247, 0.55);
+  box-shadow:
+    0 0 0 8px rgba(20, 125, 208, 0.08),
+    0 0 42px rgba(20, 125, 208, 0.24),
+    inset 0 0 24px rgba(8, 15, 29, 0.45);
+}
+
+.hero__foto {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* Órbitas P3R */
+.hero__orbita {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero__orbita--externa {
+  width: 380px;
+  height: 148px;
+  border: 1px solid rgba(120, 195, 247, 0.38);
+  transform: rotate(-27deg);
+  z-index: 3;
+}
+
+.hero__orbita--interna {
+  width: 325px;
+  height: 118px;
+  border: 1px solid rgba(120, 195, 247, 0.16);
+  transform: rotate(48deg);
+  z-index: 1;
+}
+
+/* Metadados HUD */
+.hero__numero {
+  position: absolute;
+  top: 16px;
+  left: 4%;
+  color: var(--ice);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+
+.hero__marcador {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  z-index: 4;
+  color: var(--ice);
+  font-family: var(--mono);
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.hero__identidade {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  color: #6f8eac;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+.hero__legenda {
+  position: absolute;
+  bottom: 14px;
+  right: 24px;
+  display: flex;
+  gap: 14px;
+  color: #7e9ab7;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+
+.hero__legenda span:first-child {
+  color: var(--ice);
+}
+
+/* Nota inferior de rolagem */
+.hero__bottom-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #627991;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.6px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 960px) {
+  .hero__linha {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 28px;
+  }
+
+  .hero__foto-container {
+    transform: scale(0.86);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: auto;
+    padding: 36px 0 56px;
+  }
+
+  .hero__linha {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero__visual {
+    min-height: 340px;
+  }
+
+  .hero__foto-container {
+    transform: scale(0.8);
+  }
+
+  .hero__identidade {
+    right: 4px;
+  }
+
+  .hero__legenda {
+    right: 12px;
+    bottom: 6px;
+  }
+
+  .hero__bottom-note {
+    display: none;
+  }
+}
